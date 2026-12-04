@@ -216,12 +216,14 @@
                     </a>
                 </div>
 
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button class="text-gray-300 hover:text-white focus:outline-none p-2" id="mobile-menu-btn">
-                        <i class="fa-solid fa-bars text-2xl"></i>
-                    </button>
-                </div>
+                <details class="relative md:hidden">
+                    <summary class="cursor-pointer p-2 text-gray-300 hover:text-white">Menu</summary>
+                    <div class="absolute right-0 top-full w-44 rounded-lg border border-white/20 bg-dark-900 p-2">
+                        <a href="#solucoes" class="block rounded px-3 py-2 hover:bg-white/10">Soluções</a>
+                        <a href="#infra" class="block rounded px-3 py-2 hover:bg-white/10">Infraestrutura</a>
+                        <a href="#cases" class="block rounded px-3 py-2 hover:bg-white/10">Cases</a>
+                    </div>
+                </details>
             </div>
         </div>
     </nav>
@@ -434,7 +436,7 @@
                             <span class="text-[10px] text-white font-mono uppercase bg-dark-900/80 px-2 py-1 rounded backdrop-blur-sm border border-white/10">REC / ANTES_E_DEPOIS</span>
                         </div>
                         <!-- User Video 1 -->
-                        <video src="gmaps-video-1790203727.mp4" controls autoplay loop muted playsinline class="w-full aspect-[9/16] object-cover rounded-2xl relative z-10 border border-white/5"></video>
+                        <video src="gmaps-video-1790203727.mp4" controls preload="none" playsinline aria-label="Modernização de interfonia" class="w-full aspect-[9/16] object-cover rounded-2xl relative z-10 border border-white/5"></video>
                     </div>
                     <div class="mt-6 px-4">
                         <h4 class="font-display font-bold text-white text-xl">Modernização de Interfonia</h4>
@@ -450,7 +452,7 @@
                             <span class="text-[10px] text-white font-mono uppercase bg-dark-900/80 px-2 py-1 rounded backdrop-blur-sm border border-white/10">REC / ACESSO_FACIAL</span>
                         </div>
                         <!-- User Video 2 -->
-                        <video src="gmaps-video-1790203816.mp4" controls autoplay loop muted playsinline class="w-full aspect-[9/16] object-cover rounded-2xl relative z-10 border border-white/5"></video>
+                        <video src="gmaps-video-1790203816.mp4" controls preload="none" playsinline aria-label="Controle de acesso inteligente" class="w-full aspect-[9/16] object-cover rounded-2xl relative z-10 border border-white/5"></video>
                     </div>
                     <div class="mt-6 px-4">
                         <h4 class="font-display font-bold text-white text-xl">Controle de Acesso Inteligente</h4>
@@ -600,6 +602,12 @@
 
         // Sticky Navbar Glass Effect
         const navbar = document.getElementById('navbar');
+        const mobileMenu = navbar.querySelector('details');
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.open = false;
+            });
+        });
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
                 navbar.classList.add('shadow-lg');
