@@ -8,7 +8,13 @@ python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
 Abra [a página local](http://127.0.0.1:8080/tecsafe_ultra_premium%20%283%29.html).
-É necessário acesso à internet para carregar Tailwind, fontes e ícones dos
-CDNs. As imagens JPG e os vídeos MP4 referenciados não vêm no repositório.
-Obtenha os arquivos autorizados antes de publicar. Ao revisar os links,
-confira seus destinos sem enviar mensagens reais.
+O site usa CSS, JavaScript e ilustrações SVG locais em `assets/`, sem build
+ou dependências de CDN.
+
+As ilustrações não são fotos de instalações. Os dois JPGs e os dois MP4s
+referenciados na versão anterior não estão disponíveis no repositório; a
+seção de cases mantém as descrições sem oferecer vídeos indisponíveis.
+Use apenas mídia autorizada ao acrescentar fotos ou vídeos.
+
+Ao revisar a página, teste o menu em tela estreita com teclado e confira o
+destino do WhatsApp sem enviar mensagens reais.
