@@ -1,0 +1,266 @@
+.plan-disclaimer {
+  margin-block-end: 1rem;
+}
+
+.plan-workbench {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.plan-workbench > * {
+  min-inline-size: 0;
+}
+
+.plan-controls,
+.plan-workbench form {
+  display: grid;
+  gap: .6rem;
+}
+
+.plan-workbench label {
+  font-weight: 680;
+}
+
+.plan-workbench select {
+  min-width: 0;
+  width: 100%;
+  padding: .5em;
+  color: var(--ink);
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  font: inherit;
+}
+
+.plan-workbench select:disabled {
+  opacity: .65;
+}
+
+.plan-workbench form button {
+  margin-block-start: .55rem;
+}
+
+.plan-history button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.plan-drawing svg {
+  display: block;
+  inline-size: 100%;
+  margin-inline: auto;
+  color: var(--ink);
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+
+.plan-drawing figcaption {
+  margin-block-start: .8rem;
+  color: var(--muted);
+}
+
+.plan-cell {
+  fill: var(--night);
+  stroke: var(--line);
+}
+
+.plan-zone {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.plan-axis,
+.plan-number {
+  text-anchor: middle;
+}
+
+.plan-axis,
+.plan-zone-name {
+  font: 700 15px system-ui, sans-serif;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.plan-camera {
+  --device-color: var(--accent);
+}
+
+.plan-sensor {
+  --device-color: #ffd28a;
+}
+
+.plan-interfone {
+  --device-color: #b8ddff;
+}
+
+.plan-sector {
+  fill: var(--device-color);
+  fill-opacity: .29;
+  stroke: var(--device-color);
+  stroke-dasharray: 5 3;
+  pointer-events: none;
+}
+
+.plan-marker {
+  fill: var(--device-color);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.plan-marker.is-active {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.plan-number {
+  fill: #10191e;
+  font: 800 14px system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.plan-items {
+  display: grid;
+  gap: .5rem;
+  padding-inline-start: 1.5em;
+}
+
+.plan-items:empty {
+  display: none;
+}
+
+.plan-items button {
+  text-align: start;
+}
+
+.plan-items button[aria-pressed=true] {
+  border-color: var(--accent);
+}
+
+.plan-workbench details {
+  margin-block-start: 1rem;
+}
+
+.plan-workbench summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.plan-sharing details label {
+  display: block;
+  margin-block: .7rem .4rem;
+}
+
+#plan-message {
+  display: block;
+  width: 100%;
+  min-inline-size: 0;
+  padding: .65rem;
+  color: var(--ink);
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font: inherit;
+  resize: vertical;
+}
+
+[data-plan-copy] {
+  margin-block: .6rem;
+}
+
+.plan-print {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .plan-workbench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  }
+
+  .plan-inventory {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .plan-sharing {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media print {
+  body:has(.plan-page) {
+    color: #111;
+    background: white;
+  }
+
+  body:has(.plan-page) > :not(.plan-page),
+  .plan-page .plan-controls,
+  .plan-page .plan-inventory,
+  .plan-page .plan-sharing {
+    display: none;
+  }
+
+  .plan-page {
+    width: 100%;
+    padding: 0;
+  }
+
+  .plan-page .panel {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+  }
+
+  .plan-page .panel p,
+  .plan-page figcaption,
+  .plan-page .page-intro p {
+    color: inherit;
+  }
+
+  .plan-page h1 {
+    font-size: 24pt;
+  }
+
+  .plan-page h2 {
+    font-size: 17pt;
+  }
+
+  .plan-page .label {
+    color: inherit;
+  }
+
+  .plan-page .plan-workbench {
+    display: block;
+  }
+
+  .plan-page .plan-drawing {
+    max-width: 16cm;
+    break-inside: avoid;
+    margin-block-end: 1rem;
+  }
+
+  .plan-page .plan-drawing svg {
+    color: #111;
+  }
+
+  .plan-cell {
+    fill: #fff;
+    stroke: #b1b1b1;
+  }
+
+  .plan-zone {
+    stroke: #555;
+  }
+
+  .plan-marker {
+    stroke: #202020;
+  }
+
+  .plan-print {
+    display: block;
+  }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organize um pedido de orçamento para a Tecsafe e revise a mensagem antes de abrir o WhatsApp.">
+  <meta name="theme-color" content="#0b1114">
+  <title>Tecsafe | Planejar orçamento</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/cinematic.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quote.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a href="index.html" class="brand"><img src="assets/mark.svg" alt="" width="38" height="38">Tecsafe</a>
+      <nav class="footer-nav" aria-label="Navegação principal">
+        <a href="index.html#solucoes">Soluções</a>
+        <a href="cases.html">Cases</a>
+        <a href="orcamento.html" aria-current="page">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap section page quote-page" tabindex="-1">
+    <header class="page-intro">
+      <p class="label">Planejador</p>
+      <h1>Prepare seu pedido.</h1>
+      <p>Organize o que você quer conversar com a Tecsafe. O site não envia automaticamente a mensagem nem calcula valores.</p>
+    </header>
+    <noscript><p>Sem JavaScript você ainda pode descrever sua necessidade diretamente no <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>.</p></noscript>
+    <div class="quote-layout" data-quote hidden>
+      <form class="panel quote-form">
+        <h2>Sobre o projeto.</h2>
+        <fieldset>
+          <legend>Serviços de interesse</legend>
+          <p id="quote-services-help">Selecione pelo menos um serviço.</p>
+          <div class="quote-choices" aria-describedby="quote-services-help">
+            <label><input type="checkbox" name="service" value="cftv"> CFTV</label>
+            <label><input type="checkbox" name="service" value="alarmes"> Alarmes</label>
+            <label><input type="checkbox" name="service" value="acesso"> Controle de acesso</label>
+            <label><input type="checkbox" name="service" value="interfonia"> Interfonia e portões</label>
+            <label><input type="checkbox" name="service" value="manutencao"> Instalação e manutenção</label>
+          </div>
+          <p id="quote-error" role="alert"></p>
+        </fieldset>
+        <label for="quote-property">Tipo de imóvel</label>
+        <select name="property" id="quote-property">
+          <option value="">Prefiro não informar</option>
+          <option value="condominio">Condomínio</option>
+          <option value="empresa">Empresa</option>
+          <option value="casa">Casa</option>
+          <option value="comercio">Comércio</option>
+        </select>
+        <label for="quote-stage">Etapa do projeto</label>
+        <select name="stage" id="quote-stage">
+          <option value="">Prefiro não informar</option>
+          <option value="instalacao">Nova instalação</option>
+          <option value="modernizacao">Modernização</option>
+          <option value="manutencao">Manutenção</option>
+        </select>
+        <label for="quote-note">Contexto (opcional)</label>
+        <p id="quote-note-help">Não informe endereço completo, senhas, dados pessoais ou detalhes que exponham a segurança do local.</p>
+        <textarea name="note" id="quote-note" maxlength="360" rows="5" aria-describedby="quote-note-help"></textarea>
+        <div class="actions">
+          <button class="button primary" type="submit">Preparar mensagem</button>
+          <button class="button" type="reset">Limpar campos</button>
+        </div>
+      </form>
+      <section class="panel quote-preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Revise antes de enviar.</h2>
+        <p data-quote-status role="status">A mensagem aparece aqui depois de preparar o pedido.</p>
+        <div data-quote-preview hidden>
+          <label for="quote-message">Mensagem preparada</label>
+          <textarea id="quote-message" readonly rows="9"></textarea>
+          <div class="actions">
+            <button class="button" type="button" data-copy-quote>Copiar mensagem</button>
+            <button class="button" type="button" data-print-quote>Imprimir resumo</button>
+            <a class="button primary" data-whatsapp href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span class="sr-only">(abre em nova aba)</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="direct-contact">Prefere falar sem preparar a mensagem? <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>.</p>
+    <section class="print-quote" aria-labelledby="print-title" data-print-summary hidden>
+      <h2 id="print-title">Pedido de orçamento · Tecsafe</h2>
+      <p>Resumo para conversa. Não representa um orçamento emitido.</p>
+      <p data-print-message></p>
+    </section>
+  </main>
+  <aside class="wrap update" aria-label="Atualização do site" data-update hidden>
+    <p>Uma nova versão está pronta. Atualize quando terminar o que estiver fazendo.</p>
+    <button class="button" type="button">Atualizar site</button>
+    <p role="status"></p>
+  </aside>
+  <footer class="site-footer">
+    <div class="wrap">
+      <address>R. Antônio de Jaboatão, 346<br>Parque Boa Esperança, São Paulo – SP, 08341-200<br><a href="tel:+5511981846322">(11)&nbsp;98184&#8209;6322</a></address>
+      <nav class="footer-nav" aria-label="Mais opções">
+        <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>
+        <a href="acessibilidade.html">Acessibilidade</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

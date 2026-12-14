@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Checklist para organizar uma conversa sobre manutenção com a Tecsafe.">
+  <meta name="theme-color" content="#0b1114">
+  <title>Tecsafe | Checklist de manutenção</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/cinematic.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="assets/preparacao.css">
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/preparacao.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a href="index.html" class="brand"><img src="assets/mark.svg" alt="" width="38" height="38">Tecsafe</a>
+      <nav class="footer-nav" aria-label="Navegação principal">
+        <a href="index.html#solucoes">Soluções</a>
+        <a href="manutencao.html">Manutenção</a>
+        <a href="orcamento.html">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap section page" tabindex="-1">
+    <header class="page-intro">
+      <p class="label">Manutenção / Preparação</p>
+      <h1>Prepare a conversa.</h1>
+      <p>Use esta lista antes de falar sobre instalação ou manutenção. Ela organiza a conversa, não ensina a intervir nos equipamentos.</p>
+    </header>
+    <section class="panel prep-panel" aria-labelledby="checklist-title">
+      <h2 id="checklist-title">Checklist de preparação</h2>
+      <p>Somente as marcações são salvas neste navegador, quando disponível. Nenhuma resposta é enviada pelo checklist.</p>
+      <ol data-prep-list class="prep-list">
+        <li data-step="scope">
+          <h3>Defina o objetivo</h3>
+          <p id="prep-scope">Escolha o serviço que quer conversar sobre e se o pedido trata de instalação, modernização ou manutenção.</p>
+        </li>
+        <li data-step="history">
+          <h3>Organize o histórico</h3>
+          <p id="prep-history">Anote para sua própria referência se o problema é novo, intermitente ou surgiu após uma mudança.</p>
+        </li>
+        <li data-step="inventory">
+          <h3>Identifique o que já existe</h3>
+          <p id="prep-inventory">Liste categorias como câmeras, sensores, interfonia, fontes, racks ou quadros, sem registrar credenciais.</p>
+        </li>
+        <li data-step="records">
+          <h3>Localize a documentação</h3>
+          <p id="prep-records">Saiba se há documentação de rede e identificação do cabeamento, sem copiar o material para o site.</p>
+        </li>
+        <li data-step="priority">
+          <h3>Separe as dúvidas prioritárias</h3>
+          <p id="prep-priority">Decida por onde começar a conversa. Não compartilhe imagens de pessoas, senhas ou detalhes de acesso.</p>
+        </li>
+        <li data-step="review">
+          <h3>Revise o pedido</h3>
+          <p id="prep-review">Confirme se o pedido descreve a necessidade sem expor endereço completo ou informações de terceiros.</p>
+        </li>
+      </ol>
+      <div data-prep-controls hidden>
+        <p role="status" data-prep-status></p>
+        <p data-prep-storage hidden>O navegador não permitiu salvar. As marcações ficam nesta página.</p>
+        <details class="prep-reset">
+          <summary>Limpar marcações</summary>
+          <p>Essa ação também limpa as marcações salvas neste navegador.</p>
+          <button type="button" class="button" data-prep-reset>Confirmar limpeza</button>
+        </details>
+      </div>
+      <noscript><p>A lista está disponível para leitura. Marcar e salvar etapas requer JavaScript.</p></noscript>
+    </section>
+    <div class="actions prep-next">
+      <a class="button primary" href="orcamento.html?servico=manutencao">Planejar pedido de manutenção</a>
+      <a class="button" href="manutencao.html">Voltar a instalação e manutenção</a>
+    </div>
+  </main>
+  <aside class="wrap update" aria-label="Atualização do site" data-update hidden>
+    <p>Uma nova versão está pronta. Atualize quando terminar o que estiver fazendo.</p>
+    <button class="button" type="button">Atualizar site</button>
+    <p role="status"></p>
+  </aside>
+  <footer class="site-footer">
+    <div class="wrap">
+      <address>R. Antônio de Jaboatão, 346<br>Parque Boa Esperança, São Paulo – SP, 08341-200<br><a href="tel:+5511981846322">(11)&nbsp;98184&#8209;6322</a></address>
+      <nav class="footer-nav" aria-label="Mais opções">
+        <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>
+        <a href="acessibilidade.html">Acessibilidade</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

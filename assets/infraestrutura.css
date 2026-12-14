@@ -1,0 +1,75 @@
+.guide-layout,
+.guide-tools,
+.guide-topics {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.guide-layout {
+  align-items: start;
+}
+
+.guide-tools .plate img {
+  width: 100%;
+}
+
+.guide-toc,
+.guide-search {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.guide-toc ol {
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+.guide-toc li + li {
+  margin-block-start: .55rem;
+}
+
+.guide-toc li::marker,
+.guide-toc [aria-current] {
+  color: var(--accent);
+}
+
+.guide-search {
+  display: grid;
+  gap: .65rem;
+  justify-items: start;
+}
+
+.guide-search input {
+  width: 100%;
+  min-inline-size: 0;
+  padding: .6rem .75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
+.guide-topic summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.guide-topic details p {
+  margin-block-start: .55rem;
+}
+
+.guide-topic .text-link {
+  display: inline-block;
+  margin-block-start: 1rem;
+}
+
+@media (min-width: 58rem) {
+  .guide-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: clamp(1rem, 4vw, 4rem);
+  }
+}

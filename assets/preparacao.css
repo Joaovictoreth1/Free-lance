@@ -1,0 +1,54 @@
+.prep-panel {
+  max-width: 54rem;
+}
+
+.prep-list {
+  display: grid;
+  gap: 1rem;
+  padding-inline-start: 1.6em;
+  margin-block: 1.5rem;
+}
+
+.prep-list li {
+  padding: 0 0 1rem .35rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.prep-list li::marker {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.prep-list h3 {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  letter-spacing: -.02em;
+  margin-block-end: .55rem;
+}
+
+.prep-list label {
+  display: flex;
+  align-items: baseline;
+  gap: .55em;
+  cursor: pointer;
+}
+
+.prep-list input {
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.prep-list li:has(:checked) h3 {
+  color: var(--accent);
+}
+
+.prep-reset summary {
+  cursor: pointer;
+}
+
+.prep-reset button {
+  margin-block-start: .75rem;
+}
+
+.prep-next {
+  margin-block-start: 1.5rem;
+}
