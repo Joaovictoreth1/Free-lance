@@ -40,6 +40,16 @@ for (const width of [360, 390, 414, 540, 768, 1024, 1280, 1440, 1920]) {
     await expectNoOverflow(page);
     await enlargeText(page);
     await expectNoOverflow(page);
+    const wordsFit = await page.locator('#hero-title').evaluate((title) => {
+      const bounds = title.getBoundingClientRect();
+      return [...title.querySelectorAll('span:first-child b, em')].every((word) => {
+        const range = document.createRange();
+        range.selectNodeContents(word);
+        const rects = range.getClientRects();
+        return rects.length === 1 && rects[0].left >= bounds.left && rects[0].right <= bounds.right;
+      });
+    });
+    expect(wordsFit).toBe(true);
     const menu = page.locator('.mobile-menu');
     if (await menu.isVisible()) {
       await menu.locator('summary').click();

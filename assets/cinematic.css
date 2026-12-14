@@ -81,8 +81,9 @@ body {
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.6rem, 12.5cqi, 10rem);
+  font-size: min(9cqi, 10rem);
   line-height: .93;
+  overflow-wrap: normal;
   margin-block: .8rem 1.4rem;
 }
 

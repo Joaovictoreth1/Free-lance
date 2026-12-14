@@ -1,4 +1,4 @@
-export const offlineVersion = 'v2';
+export const offlineVersion = 'v3';
 export const offlinePage = 'offline.html';
 export const shell = [
   'index.html',
