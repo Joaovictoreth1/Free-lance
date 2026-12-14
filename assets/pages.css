@@ -1,0 +1,236 @@
+.page {
+  min-height: 63vh;
+}
+
+.print-quote {
+  display: none;
+}
+
+@media print {
+  body:has(.print-quote:not([hidden])) {
+    background: white;
+    color: black;
+  }
+
+  body:has(.print-quote:not([hidden])) > :not(.quote-page),
+  .quote-page:has(.print-quote:not([hidden])) > :not(.print-quote) {
+    display: none;
+  }
+
+  .quote-page:has(.print-quote:not([hidden])) {
+    width: 100%;
+    padding: 0;
+  }
+
+  .print-quote:not([hidden]) {
+    display: block;
+  }
+
+  .print-quote h2 {
+    margin-block-end: 1rem;
+    font-size: 20pt;
+  }
+
+  [data-print-message] {
+    margin-block-start: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.page-intro {
+  max-width: 52rem;
+  margin-block-end: clamp(1.8rem, 5vw, 4rem);
+}
+
+.page-intro .label,
+.panel .label,
+.related-panel .label {
+  color: var(--accent);
+}
+
+.page-intro h1 {
+  font-size: clamp(2.8rem, 8.5vw, 7rem);
+}
+
+.page-intro p:not(.label) {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.detail-grid,
+.quote-layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3.5vw, 2.6rem);
+  background: var(--panel);
+}
+
+.panel h2,
+.related-panel h2 {
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  margin-block-end: .9rem;
+}
+
+.panel p + p,
+.panel p + a,
+.panel details {
+  margin-block-start: 1rem;
+}
+
+.panel .label {
+  margin-block-end: .65rem;
+}
+
+.panel p:not([role]) {
+  color: var(--muted);
+}
+
+.prompt-list {
+  padding-inline-start: 1.3em;
+  margin-block: 1rem 1.4rem;
+}
+
+.prompt-list li + li {
+  margin-block-start: .55rem;
+}
+
+.prompt-list li::marker {
+  color: var(--accent);
+}
+
+.related-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 2rem;
+}
+
+.related-panel h2 {
+  margin-block: .4rem 0;
+}
+
+.case-stories article {
+  display: grid;
+  align-content: start;
+  gap: .4rem;
+}
+
+.case-stories details {
+  padding-block: .75rem;
+  border-block: 1px solid var(--line);
+}
+
+.case-stories summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.case-stories a {
+  justify-self: start;
+  margin-block-start: .55rem;
+}
+
+.quote-layout legend,
+.quote-layout label,
+[data-preferences] label {
+  font-weight: 650;
+}
+
+.quote-form {
+  display: grid;
+  gap: .65rem;
+}
+
+.quote-form h2 {
+  margin: 0 0 .55rem;
+}
+
+.quote-layout fieldset,
+[data-preferences] {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  padding: .85rem;
+  margin: 0;
+}
+
+.quote-choices {
+  display: grid;
+  gap: .25rem;
+  margin-block-start: .4rem;
+}
+
+.quote-choices label,
+[data-preferences] label {
+  display: flex;
+  gap: .55rem;
+  align-items: baseline;
+  min-height: 44px;
+  padding-block: .5rem;
+  cursor: pointer;
+}
+
+.quote-choices input,
+[data-preferences] input {
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.quote-layout select,
+.quote-layout textarea {
+  color: var(--ink);
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .55rem;
+  font: inherit;
+}
+
+.quote-layout textarea {
+  resize: vertical;
+}
+
+#quote-error:not(:empty),
+[data-preference-status]:not(:empty) {
+  margin-top: .55rem;
+  color: var(--accent);
+}
+
+.quote-preview textarea {
+  display: block;
+  margin-top: .4rem;
+}
+
+[data-quote-preview] {
+  margin-top: 1rem;
+}
+
+.direct-contact {
+  margin-top: 1.25rem;
+}
+
+.direct-contact a,
+.site-footer a[aria-current] {
+  color: var(--accent);
+}
+
+@media (max-width: 50rem) {
+  .detail-grid,
+  .quote-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

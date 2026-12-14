@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça os recursos de acessibilidade do site da Tecsafe.">
+  <meta name="theme-color" content="#0b1114">
+  <title>Tecsafe | Acessibilidade</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/cinematic.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script type="module" src="assets/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a href="index.html" class="brand"><img src="assets/mark.svg" alt="" width="38" height="38">Tecsafe</a>
+      <nav class="footer-nav" aria-label="Navegação principal">
+        <a href="index.html#solucoes">Soluções</a>
+        <a href="cases.html">Cases</a>
+        <a href="orcamento.html">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap section page" tabindex="-1">
+    <header class="page-intro">
+      <p class="label">Leitura e movimento</p>
+      <h1>Acessibilidade.</h1>
+      <p>Escolha como ler o site. Os ajustes ficam neste navegador quando o armazenamento está disponível.</p>
+    </header>
+    <div class="detail-grid">
+      <section class="panel" aria-labelledby="prefs-title">
+        <h2 id="prefs-title">Preferências de leitura.</h2>
+        <fieldset data-preferences hidden>
+          <legend>Ajustes de exibição</legend>
+          <label><input type="checkbox" name="contrast"> Reforçar o contraste</label>
+          <label><input type="checkbox" name="text"> Aumentar o texto</label>
+          <label><input type="checkbox" name="motion"> Reduzir movimento</label>
+          <button class="button" type="button" data-reset-preferences>Restaurar padrão</button>
+          <p role="status" data-preference-status></p>
+        </fieldset>
+        <noscript><p>Os ajustes do site precisam de JavaScript. Você ainda pode ampliar a página e reduzir movimento nas configurações do navegador ou sistema.</p></noscript>
+      </section>
+      <section class="panel" aria-labelledby="statement-title">
+        <h2 id="statement-title">Como navegar.</h2>
+        <ul class="prompt-list">
+          <li>Use Tab para chegar aos links, botões e campos. O foco aparece contornado.</li>
+          <li>O primeiro link de cada página leva ao conteúdo principal.</li>
+          <li>A ilustração estática continua disponível sem 3D.</li>
+          <li>Se encontrar uma barreira, informe a página e o que estava tentando fazer.</li>
+        </ul>
+        <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>
+      </section>
+    </div>
+  </main>
+  <aside class="wrap update" aria-label="Atualização do site" data-update hidden>
+    <p>Uma nova versão está pronta. Atualize quando terminar o que estiver fazendo.</p>
+    <button class="button" type="button">Atualizar site</button>
+    <p role="status"></p>
+  </aside>
+  <footer class="site-footer">
+    <div class="wrap">
+      <address>R. Antônio de Jaboatão, 346<br>Parque Boa Esperança, São Paulo – SP, 08341-200<br><a href="tel:+5511981846322">(11)&nbsp;98184&#8209;6322</a></address>
+      <nav class="footer-nav" aria-label="Mais opções">
+        <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>
+        <a href="acessibilidade.html" aria-current="page">Acessibilidade</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
