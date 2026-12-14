@@ -5,7 +5,7 @@ const require = createRequire(import.meta.url);
 const axe = require.resolve('axe-core/axe.min.js');
 const publicPages = [
   './', 'cftv.html', 'alarmes.html', 'acesso.html', 'interfonia.html', 'manutencao.html',
-  'cases.html', 'orcamento.html', 'acessibilidade.html', '404.html', 'offline.html',
+  'cases.html', 'orcamento.html', 'acessibilidade.html', '404.html', 'offline.html', 'preparacao.html',
 ];
 
 async function enlargeText(page) {

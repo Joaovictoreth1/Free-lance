@@ -1,4 +1,4 @@
-export const offlineVersion = 'v1';
+export const offlineVersion = 'v2';
 export const offlinePage = 'offline.html';
 export const shell = [
   'index.html',
@@ -8,6 +8,7 @@ export const shell = [
   'acesso.html',
   'interfonia.html',
   'manutencao.html',
+  'preparacao.html',
   'cases.html',
   'acessibilidade.html',
   'orcamento.html',
@@ -22,6 +23,9 @@ export const shell = [
   'assets/site.css',
   'assets/cinematic.css',
   'assets/pages.css',
+  'assets/preparacao.css',
+  'assets/preparacao.js',
+  'assets/preparacao-model.js',
   'assets/home.js',
   'assets/page.js',
   'assets/menu.js',

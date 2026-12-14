@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { offlineVersion } from '../../assets/cache.js';
 
 async function controlled(page) {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
@@ -54,7 +55,7 @@ test.describe('when a version changes', () => {
       const notice = page.locator('[data-update]');
       await expect(notice).toBeVisible();
       expect(await page.evaluate(() => caches.keys())).toEqual(expect.arrayContaining([
-        'tecsafe:http://localhost:4181/Free-lance/:v1',
+        'tecsafe:http://localhost:4181/Free-lance/:' + offlineVersion,
         'tecsafe:http://localhost:4181/Free-lance/:test-version',
         'unrelated-project',
       ]));
@@ -67,7 +68,7 @@ test.describe('when a version changes', () => {
         'tecsafe:http://localhost:4181/Free-lance/:test-version',
         'unrelated-project',
       ]));
-      expect(await page.evaluate(() => caches.keys())).not.toContain('tecsafe:http://localhost:4181/Free-lance/:v1');
+      expect(await page.evaluate(() => caches.keys())).not.toContain('tecsafe:http://localhost:4181/Free-lance/:' + offlineVersion);
     } finally {
       await request.get('__test-update?enabled=false');
     }
