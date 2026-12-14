@@ -6,7 +6,7 @@ const axe = require.resolve('axe-core/axe.min.js');
 const publicPages = [
   './', 'cftv.html', 'alarmes.html', 'acesso.html', 'interfonia.html', 'manutencao.html',
   'cases.html', 'orcamento.html', 'acessibilidade.html', '404.html', 'offline.html',
-  'preparacao.html', 'infraestrutura.html',
+  'preparacao.html', 'infraestrutura.html', 'planta.html',
 ];
 
 async function enlargeText(page) {
@@ -53,6 +53,10 @@ for (const path of publicPages) {
     await page.setViewportSize({ width: 360, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
+    if (path === 'planta.html') {
+      await page.getByRole('button', { name: 'Adicionar à planta' }).click();
+      await page.getByText('Revisar texto do WhatsApp').click();
+    }
     await page.addScriptTag({ path: axe });
     const violations = await page.evaluate(async () => (await window.axe.run({
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },

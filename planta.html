@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore equipamentos em plantas fictícias antes de conversar sobre um projeto.">
+  <meta name="theme-color" content="#0b1114">
+  <title>Tecsafe | Planejador de cobertura</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/cinematic.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="assets/planta.css">
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/planta.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a href="index.html" class="brand"><img src="assets/mark.svg" alt="" width="38" height="38">Tecsafe</a>
+      <nav class="footer-nav" aria-label="Navegação principal">
+        <a href="index.html#solucoes">Soluções</a>
+        <a href="infraestrutura.html">Infraestrutura</a>
+        <a href="orcamento.html">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap section page plan-page" tabindex="-1">
+    <header class="page-intro">
+      <p class="label">Planejador / Simulação</p>
+      <h1>Explore uma planta.</h1>
+      <p>Coloque câmeras, sensores e interfones em exemplos fictícios para preparar uma conversa sobre o projeto.</p>
+    </header>
+    <section class="panel plan-disclaimer" aria-labelledby="plan-limits">
+      <h2 id="plan-limits">Ilustração, não projeto técnico</h2>
+      <p>Os cones mostram orientação, não alcance real. A planta não tem escala e não simula paredes, interferências ou equipamentos específicos. Não há estimativa de preço, garantia de cobertura ou envio automático.</p>
+      <p>O esboço fica nesta aba até recarregar ou sair. Não use uma planta real nem compartilhe detalhes de segurança do seu imóvel.</p>
+    </section>
+    <noscript><p>A edição da planta requer JavaScript. Você ainda pode <a href="orcamento.html">preparar a conversa pela página de orçamento</a> ou falar pelo <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>.</p></noscript>
+    <div class="plan-workbench" data-plan hidden>
+      <div class="panel plan-controls">
+        <h2>Monte o exemplo</h2>
+        <label for="plan-layout">Planta fictícia</label>
+        <select id="plan-layout"></select>
+        <form id="plan-add" aria-describedby="plan-help">
+          <label for="plan-device">Equipamento</label>
+          <select id="plan-device"></select>
+          <label for="plan-cell">Célula</label>
+          <select id="plan-cell"></select>
+          <label for="plan-angle">Direção</label>
+          <select id="plan-angle"></select>
+          <button class="button primary" type="submit">Adicionar à planta</button>
+        </form>
+        <p id="plan-help">Escolha uma célula pelo seletor ou toque nela no desenho. Se estiver ocupada, o toque seleciona o equipamento existente.</p>
+        <p role="status" data-plan-status></p>
+        <div class="actions plan-history">
+          <button class="button" type="button" data-plan-undo>Desfazer</button>
+          <button class="button" type="button" data-plan-redo>Refazer</button>
+        </div>
+      </div>
+      <figure class="panel plan-drawing">
+        <svg data-plan-map role="img" aria-label="Planta fictícia com equipamentos numerados"></svg>
+        <figcaption>Os marcadores numerados correspondem à lista. Câmeras e sensores têm cones ilustrativos; interfones aparecem apenas como pontos.</figcaption>
+      </figure>
+      <section class="panel plan-inventory" aria-labelledby="plan-inventory-title">
+        <h2 id="plan-inventory-title">Equipamentos no exemplo</h2>
+        <p data-plan-count></p>
+        <ol data-plan-list class="plan-items"></ol>
+        <form id="plan-edit" hidden>
+          <h3 data-plan-edit-title>Editar equipamento</h3>
+          <label for="edit-cell">Nova célula</label>
+          <select id="edit-cell"></select>
+          <label for="edit-angle">Nova direção</label>
+          <select id="edit-angle"></select>
+          <div class="actions">
+            <button class="button" type="submit">Aplicar posição</button>
+            <button class="button" type="button" data-plan-remove>Remover equipamento</button>
+          </div>
+        </form>
+        <details data-plan-reset hidden>
+          <summary>Limpar exemplo</summary>
+          <p>Remove todos os equipamentos desta planta.</p>
+          <button class="button" type="button" data-plan-clear>Confirmar limpeza da planta</button>
+        </details>
+      </section>
+      <section class="panel plan-sharing" aria-labelledby="plan-sharing-title">
+        <h2 id="plan-sharing-title">Leve o resumo</h2>
+        <p>O WhatsApp recebe apenas a quantidade de cada tipo, sem posições ou desenho. A impressão inclui a planta e as posições fictícias.</p>
+        <div class="actions" data-plan-share hidden>
+          <a class="button primary" data-plan-whatsapp href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span class="sr-only">(abre em nova aba)</span></a>
+          <button class="button" type="button" data-plan-print>Imprimir planta e resumo</button>
+        </div>
+        <details data-plan-review hidden>
+          <summary>Revisar texto do WhatsApp</summary>
+          <label for="plan-message">Mensagem sem posições</label>
+          <textarea id="plan-message" rows="7" readonly></textarea>
+          <button class="button" type="button" data-plan-copy>Copiar resumo</button>
+          <p role="status" data-plan-copy-status></p>
+        </details>
+      </section>
+      <section class="plan-print" aria-labelledby="plan-print-title">
+        <h2 id="plan-print-title">Posições no exemplo</h2>
+        <p data-plan-print-layout></p>
+        <ol data-plan-print-list></ol>
+      </section>
+    </div>
+  </main>
+  <aside class="wrap update" aria-label="Atualização do site" data-update hidden>
+    <p>Uma nova versão está pronta. Atualize quando terminar o que estiver fazendo.</p>
+    <button class="button" type="button">Atualizar site</button>
+    <p role="status"></p>
+  </aside>
+  <footer class="site-footer">
+    <div class="wrap">
+      <address>R. Antônio de Jaboatão, 346<br>Parque Boa Esperança, São Paulo – SP, 08341-200<br><a href="tel:+5511981846322">(11)&nbsp;98184&#8209;6322</a></address>
+      <nav class="footer-nav" aria-label="Mais opções">
+        <a href="https://wa.me/5511981846322" target="_blank" rel="noopener noreferrer">WhatsApp <span class="sr-only">(abre em nova aba)</span></a>
+        <a href="acessibilidade.html">Acessibilidade</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
