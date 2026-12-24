@@ -26,7 +26,22 @@ estática. A cena 3D é opcional e não faz parte do cache inicial.
 Ao atualizar os arquivos do shell, incremente a versão em `assets/cache.js`.
 A nova versão aguarda confirmação antes de substituir o shell em uso.
 
+## Arquitetura e demonstração
+
+- As páginas HTML funcionam como catálogo estático; não exigem banco de dados.
+- `assets/quote-model.js` prepara a mensagem do orçamento. O navegador só
+  abre o WhatsApp depois de uma ação explícita; não há envio automático.
+- `sw.js` e `assets/cache.js` gerenciam o shell offline. A navegação e a
+  acessibilidade são verificadas em Chromium nos testes Playwright.
+
+Para demonstrar localmente, abra **Planejar orçamento**, selecione um serviço,
+pré-visualize o texto e pare antes de abrir o WhatsApp. Para publicar no GitHub
+Pages, selecione **Settings → Pages → Source → GitHub Actions** e execute
+**Publicar no GitHub Pages**. O catálogo não cobra nem conclui contratações.
+
 ## Validação
+
+Use Node.js 22.22.2+ na linha 22 ou 24.15.0+ na linha 24.
 
 ```sh
 npm ci

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import test from 'node:test';
-import { parseHTML } from 'linkedom';
+import { JSDOM } from 'jsdom';
 import { shell } from '../../assets/cache.js';
 import { properties, services, stages, whatsapp } from '../../assets/quote-model.js';
 
@@ -10,7 +10,7 @@ const origin = new URL('https://example.test/Free-lance/');
 const pages = (await readdir(root)).filter((file) => file.endsWith('.html'));
 const documents = new Map();
 for (const path of pages) {
-  documents.set(path, parseHTML(await readFile(new URL(path, root), 'utf8')).document);
+  documents.set(path, new JSDOM(await readFile(new URL(path, root), 'utf8')).window.document);
 }
 
 function resolve(path, source) {

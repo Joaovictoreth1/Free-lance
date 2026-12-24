@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": { "node": "^22.22.2 || ^24.15.0 || >=26.0.0" },
   "scripts": {
     "lint:html": "html-validate *.html",
     "test": "node --test tests/unit/*.test.js",
@@ -14,6 +14,6 @@
     "@playwright/test": "1.59.1",
     "axe-core": "4.11.1",
     "html-validate": "11.29.0",
-    "linkedom": "0.18.12"
+    "jsdom": "31.3.0"
   }
 }
