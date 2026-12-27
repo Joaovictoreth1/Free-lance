@@ -3,7 +3,15 @@ import test from 'node:test';
 import { buildCamera, cameraPose, disposeCamera } from '../../assets/camera-model.js';
 import { cacheName, cachePrefix, obsoleteCaches, requestPlan } from '../../assets/cache.js';
 import { decodePreferences } from '../../assets/preferences.js';
-import { maxNote, prefill, quoteLink, quoteMessage, whatsapp } from '../../assets/quote-model.js';
+import { maxNote, maxShareLength, prefill, quoteLink, quoteMessage, whatsapp } from '../../assets/quote-model.js';
+
+test('WhatsApp uses the copy fallback only above the encoded URL length limit', () => {
+  const size = maxShareLength - new URL('?text=', whatsapp).search.length - whatsapp.length;
+  const message = 'a'.repeat(size);
+  assert.equal(quoteLink(message).length, maxShareLength);
+  assert.equal(new URL(quoteLink(message)).searchParams.get('text'), message);
+  assert.equal(quoteLink(message + 'a'), whatsapp);
+});
 
 test('the quote orders selected options by the displayed service order and deduplicates them', () => {
   assert.deepEqual(prefill('?servico=interfonia&servico=cftv&servico=cftv&servico=constructor'), ['cftv', 'interfonia']);
