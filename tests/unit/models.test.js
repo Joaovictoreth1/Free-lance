@@ -43,6 +43,12 @@ test('WhatsApp preserves punctuation and exact recipient, with a copy fallback f
   assert.equal(quoteLink(long), whatsapp);
 });
 
+test('the worker leaves optional 3D modules out of the offline asset strategy', () => {
+  const scope = 'https://example.test/Free-lance/';
+  const url = new URL('assets/camera-model.js', scope).href;
+  assert.equal(requestPlan({ method: 'GET', url, mode: 'cors' }, scope), null);
+});
+
 test('scope versioning only removes old caches belonging to this installation', () => {
   const scope = 'https://example.test/Free-lance/';
   const current = cacheName(scope);
