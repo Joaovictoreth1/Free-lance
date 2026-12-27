@@ -52,3 +52,7 @@ npm run check
 O Playwright serve uma cópia local no subcaminho `/Free-lance/`, usado
 pelos links do 404 no GitHub Pages. Os testes interceptam a abertura do
 WhatsApp sem enviar mensagens reais.
+
+Para isolar uma falha, use `npm run lint:html` para validar o HTML,
+`npm test` para os contratos e a lógica local ou `npm run test:e2e` para os
+fluxos no Chromium. Rode `npm run check` para executar os três na mesma ordem.
