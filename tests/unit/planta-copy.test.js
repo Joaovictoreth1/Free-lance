@@ -51,6 +51,17 @@ test('a pending copy cannot publish a stale status or move focus after editing',
   assert.equal(copy.text.focused, undefined);
 });
 
+test('updating the preview with the same text does not invalidate an in-flight copy', async () => {
+  let resolve;
+  const copy = harness(() => new Promise(done => { resolve = done; }));
+  copy.update('Câmera: 1');
+  const pending = copy.click();
+  copy.update('Câmera: 1');
+  resolve();
+  await pending;
+  assert.equal(copy.status.textContent, 'Resumo copiado.');
+});
+
 test('closing the review while a copy is pending does not steal focus', async () => {
   let reject;
   const copy = harness(() => new Promise((_, fail) => { reject = fail; }));
