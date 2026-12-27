@@ -62,6 +62,21 @@ test('updating the preview with the same text does not invalidate an in-flight c
   assert.equal(copy.status.textContent, 'Resumo copiado.');
 });
 
+test('an older failure cannot replace feedback from a newer successful copy', async () => {
+  let reject;
+  let calls = 0;
+  const copy = harness(() => ++calls === 1
+    ? new Promise((_, fail) => { reject = fail; })
+    : Promise.resolve());
+  copy.update('Câmera: 1');
+  const pending = copy.click();
+  await copy.click();
+  reject(new Error('denied'));
+  await pending;
+  assert.equal(copy.status.textContent, 'Resumo copiado.');
+  assert.equal(copy.text.focused, undefined);
+});
+
 test('closing the review while a copy is pending does not steal focus', async () => {
   let reject;
   const copy = harness(() => new Promise((_, fail) => { reject = fail; }));
