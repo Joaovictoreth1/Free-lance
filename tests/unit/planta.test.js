@@ -98,6 +98,14 @@ test('undo respects layout and placements; a new change invalidates redo', () =>
   assert.equal(next.plan.devices.length, 2);
 });
 
+test('a no-op layout selection leaves an available redo intact', () => {
+  const original = createHistory();
+  const changed = remember(original, editPlan(original.plan, { type: 'layout', layout: 'corredor' }).plan);
+  const undone = undo(changed);
+  const same = editPlan(undone.plan, { type: 'layout', layout: undone.plan.layout }).plan;
+  assert.equal(redo(remember(undone, same)).plan, changed.plan);
+});
+
 test('history has a bounded size even with repeated edits', () => {
   let history = createHistory();
   for (let i = 0; i < 70; i++) {
