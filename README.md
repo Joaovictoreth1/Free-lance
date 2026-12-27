@@ -39,6 +39,11 @@ pré-visualize o texto e pare antes de abrir o WhatsApp. Para publicar no GitHub
 Pages, selecione **Settings → Pages → Source → GitHub Actions** e execute
 **Publicar no GitHub Pages**. O catálogo não cobra nem conclui contratações.
 
+Para uma demonstração offline, primeiro carregue o catálogo em HTTPS ou
+localhost com conexão. Depois que o service worker estiver ativo, desconecte
+a rede e recarregue uma página do catálogo; a cena 3D opcional pode ficar
+indisponível, mas a ilustração estática deve permanecer.
+
 ## Validação
 
 Use Node.js 22.22.2+ na linha 22 ou 24.15.0+ na linha 24.
