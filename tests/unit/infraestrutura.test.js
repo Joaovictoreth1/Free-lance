@@ -14,6 +14,12 @@ test('all prefixes must match whole word starts, not unrelated suffixes', () => 
   assert.ok(matchesTopic('Racks e quadros', ' — '));
 });
 
+test('search treats hyphenated standards and model numbers as separate words', () => {
+  assert.deepEqual(searchTokens('Wi-Fi 6 / Cat-6A'), ['wi', 'fi', '6', 'cat', '6a']);
+  assert.ok(matchesTopic('Cabeamento Cat-6A', 'CAT 6a'));
+  assert.ok(!matchesTopic('Cabeamento Cat-6', 'CAT 6a'));
+});
+
 test('result count announces empty, singular and plural results', () => {
   assert.match(guideCount(0), /Nenhum/);
   assert.equal(guideCount(1), '1 tópico encontrado.');
