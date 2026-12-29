@@ -13,7 +13,7 @@
   "devDependencies": {
     "@playwright/test": "1.59.1",
     "axe-core": "4.11.1",
-    "html-validate": "11.29.0",
+    "html-validate": "11.30.0",
     "jsdom": "31.3.0"
   }
 }
